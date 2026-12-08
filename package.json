@@ -1,5 +1,5 @@
 {
-  "homepage": "https://github.com/pitchy-Ree/strataform_studios-app.git",
+  "homepage": "https://pitchy-ree.github.io/strataform_studios/",
   "name": "strataform_studios-app",
   "private": true,
   "version": "0.0.0",
@@ -24,6 +24,7 @@
     "@vitejs/devtools-rolldown": "^0.8.3",
     "@vitejs/devtools-vite": "^0.8.3",
     "@vitejs/plugin-react": "^6.3.0",
+    "less": "^4.9.1",
     "oxlint": "^1.94.0",
     "vite": "^8.4.0"
   }

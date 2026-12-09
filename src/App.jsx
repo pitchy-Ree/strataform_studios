@@ -8,8 +8,10 @@ function App() {
   return (
     <>
       <body>
-        <h1>Strataform Studios</h1>
-        <h5>This. Is. STRATA</h5>
+        <div className="container">
+          <h1>Strataform Studios</h1>
+          <h5>This. Is. STRATA</h5>
+        </div>
       </body>
     </>
   )

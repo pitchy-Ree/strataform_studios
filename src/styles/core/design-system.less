@@ -1,0 +1,184 @@
+// Color palette
+@color-gray-950: #17191c;
+@color-gray-900: #1d2024;
+@color-gray-800: #272b30;
+@color-gray-700: #343a40;
+@color-gray-600: #4a5159;
+@color-gray-400: #9aa2aa;
+@color-gray-200: #d7dce0;
+@color-white: #f7f8f6;
+
+@color-orange-500: #ff8738;
+@color-orange-600: #e96d20;
+@color-orange-300: #ffad76;
+
+@color-background: @color-gray-950;
+@color-surface: @color-gray-900;
+@color-surface-raised: @color-gray-800;
+@color-border: @color-gray-700;
+@color-text: @color-white;
+@color-text-muted: @color-gray-400;
+@color-accent: @color-orange-500;
+@color-accent-hover: @color-orange-600;
+@color-accent-soft: @color-orange-300;
+
+@color-headline: @color-orange-600;
+
+// Typography
+@font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+@font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+@font-size-xs: 0.75rem;
+@font-size-sm: 0.875rem;
+@font-size-base: 1rem;
+@font-size-lg: 1.125rem;
+@font-size-xl: 1.5rem;
+@font-size-2xl: 2rem;
+@line-height-base: 1.5;
+@line-height-heading: 1.2;
+@font-weight-normal: 400;
+@font-weight-medium: 500;
+@font-weight-bold: 700;
+
+// Spacing
+@space-1: 0.25rem;
+@space-2: 0.5rem;
+@space-3: 0.75rem;
+@space-4: 1rem;
+@space-6: 1.5rem;
+@space-8: 2rem;
+@space-12: 3rem;
+@space-16: 4rem;
+
+// Shape, elevation, and motion
+@radius-sm: 0.25rem;
+@radius-md: 0.5rem;
+@radius-lg: 0.75rem;
+@radius-pill: 999px;
+@shadow-card: 0 0.5rem 1.5rem fade(#000, 24%);
+@transition-base: 160ms ease;
+@focus-ring: 0 0 0 3px fade(@color-accent, 45%);
+
+// Breakpoints
+@breakpoint-sm: 640px;
+@breakpoint-md: 768px;
+@breakpoint-lg: 1024px;
+
+// Base styles
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  background: @color-background;
+}
+
+body {
+  margin: 0;
+  background: @color-background;
+  color: @color-text;
+  font-family: @font-family-base;
+  font-size: @font-size-base;
+  font-weight: @font-weight-normal;
+  line-height: @line-height-base;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { 
+  margin: @space-8;
+  text-align: center;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 @space-4;
+  font-weight: @font-weight-bold;
+  line-height: @line-height-heading;
+}
+
+p {
+  margin: 0 0 @space-4;
+}
+
+a {
+  color: @color-accent-soft;
+  text-decoration: none;
+  transition: color @transition-base;
+
+  &:hover {
+    color: @color-accent;
+  }
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: @focus-ring;
+}
+
+// Reusable component patterns
+.button-base() {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: @space-2;
+  min-height: 2.75rem;
+  padding: @space-2 @space-4;
+  border: 1px solid transparent;
+  border-radius: @radius-md;
+  font-weight: @font-weight-medium;
+  cursor: pointer;
+  transition: background-color @transition-base, border-color @transition-base,
+    color @transition-base, transform @transition-base;
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.button-primary {
+  .button-base();
+  background: @color-accent;
+  color: @color-gray-950;
+
+  &:hover:not(:disabled) {
+    background: @color-accent-hover;
+  }
+}
+
+.button-secondary {
+  .button-base();
+  border-color: @color-border;
+  background: @color-surface-raised;
+  color: @color-text;
+
+  &:hover:not(:disabled) {
+    border-color: @color-gray-600;
+    background: @color-gray-700;
+  }
+}
+
+.card {
+  padding: @space-6;
+  border: 1px solid @color-border;
+  border-radius: @radius-lg;
+  background: @color-surface;
+  box-shadow: @shadow-card;
+}
